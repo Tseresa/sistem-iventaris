@@ -8,14 +8,14 @@
     <div class="col-md-3">
         <div class="card p-4 text-center">
             <i class="bi bi-tags-fill text-primary fs-2 mb-2"></i>
-            <h3 class="fw-bold">{{ App\Models\Kategori::count() }}</h3>
+            <h3 class="fw-bold">{{ App\Models\kategori::count() }}</h3>
             <p class="text-muted mb-0">Total Kategori</p>
         </div>
     </div>
     <div class="col-md-3">
         <div class="card p-4 text-center">
             <i class="bi bi-truck text-success fs-2 mb-2"></i>
-            <h3 class="fw-bold">{{ App\Models\Supplier::count() }}</h3>
+            <h3 class="fw-bold">{{ App\Models\supplier::count() }}</h3>
             <p class="text-muted mb-0">Total Supplier</p>
         </div>
     </div>
@@ -29,7 +29,7 @@
     <div class="col-md-3">
         <div class="card p-4 text-center">
             <i class="bi bi-arrow-left-right text-danger fs-2 mb-2"></i>
-            <h3 class="fw-bold">{{ App\Models\Transaksi::count() }}</h3>
+            <h3 class="fw-bold">{{ App\Models\transaksi::count() }}</h3>
             <p class="text-muted mb-0">Total Transaksi</p>
         </div>
     </div>
@@ -52,7 +52,7 @@
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach(App\Models\Transaksi::with('barang')->latest()->take(5)->get() as $t)
+                    @foreach(App\Models\transaksi::with('barang')->latest()->take(5)->get() as $t)
                         <tr>
                             <td>{{ $t->tanggal }}</td>
                             <td>{{ $t->barang->nama }}</td>

@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
-use App\Models\barang;
+use App\Models\Barang;
 use App\Models\kategori;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -11,7 +11,7 @@ class barangController extends Controller
 {
     //
     public function index(){
-        $barang = barang::with('kategori')->get();
+        $barang = Barang::with('kategori')->get();
         return view('barang.index', compact('barang'));
     }
     //

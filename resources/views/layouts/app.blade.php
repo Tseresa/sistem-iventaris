@@ -78,6 +78,10 @@
                href="{{ route('transaksi.index') }}">
                 <i class="bi bi-arrow-left-right me-2"></i> Transaksi
             </a>
+            <a class="nav-link {{ request()->is('laporan*') ? 'active' : '' }}"
+               href="{{ route('laporan.index') }}">
+                <i class="bi bi-file-earmark-text me-2"></i> Laporan
+            </a>
         </nav>
 
         <div class="position-absolute bottom-0 start-0 w-100 p-3">

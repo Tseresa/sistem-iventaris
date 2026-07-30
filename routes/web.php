@@ -5,6 +5,7 @@ use App\Http\Controllers\barangController;
 use App\Http\Controllers\supplierController;
 use App\Http\Controllers\kategoriController;
 use App\Http\Controllers\transaksiController;
+use App\Http\Controllers\LaporanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -50,6 +51,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/transaksi/create',[transaksiController::class, 'create'])->name('transaksi.create');
     Route::post('/transaksi',[transaksiController::class, 'store'])->name('transaksi.store');
     Route::delete('/transaksi/{id}',[transaksiController::class, 'destroy'])->name('transaksi.destroy');
+    //
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+    Route::get('/laporan/stok/pdf', [LaporanController::class, 'exportStokPdf'])->name('laporan.stok.pdf');
+    Route::get('/laporan/stok/excel', [LaporanController::class, 'exportStokExcel'])->name('laporan.stok.excel');
+    Route::get('/laporan/transaksi/pdf', [LaporanController::class, 'exportTransaksiPdf'])->name('laporan.transaksi.pdf');
+    Route::get('/laporan/transaksi/excel', [LaporanController::class, 'exportTransaksiExcel'])->name('laporan.transaksi.excel');
 });
 
 require __DIR__.'/auth.php';
